@@ -4,5 +4,7 @@ packages:
 allowBuilds:
   "@parcel/watcher": false
 overrides:
+  "@nestjs/cli>minimatch@>=11.0.0 <11.0.10": "11.0.12"
+  "terser-webpack-plugin>terser@>=5.0.0 <5.51.3": "5.51.4"
   "@nestjs/mau>undici": "^6.29.1"
   "external-editor>tmp": "^0.2.6"
