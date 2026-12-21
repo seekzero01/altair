@@ -35,9 +35,9 @@ The web task generates Next.js route types before checking.
 The shared TypeScript config package is available but is not yet inherited.
 
 Unit coverage requires at least 80% statements, branches, functions, and lines.
-API coverage includes service business logic; controller behavior is verified
-by unit and HTTP integration tests. Web coverage currently includes the starter
-page. Expand coverage includes as new business modules and components are added.
+API coverage includes services and startup environment validation. Unit and
+HTTP integration tests exercise controllers. Web coverage includes TypeScript
+source except tests and the root layout, which only wires fonts and metadata.
 Integration tests mock external telemetry and close the HTTP application.
 
 Turbo caches lint, formatting, typechecks, unit coverage, and build artifacts.
@@ -47,7 +47,7 @@ The Next.js build downloads Google Fonts and requires network access; Tailwind
 processing also requires permission to create a local IPC listener.
 
 GitHub Actions runs every gate on pushes and pull requests. The aggregate
-`Quality Gates` job fails if any prerequisite fails or is skipped. Configure
-this check as required in the target branch's GitHub ruleset or branch
-protection settings to block merges. Workflow files alone do not enforce
-branch protection; remote CI execution must be verified after pushing.
+`Quality Gates` job fails unless all six prerequisites succeed. The `main`
+ruleset requires this check from GitHub Actions, an up-to-date pull request
+and resolved review conversations. It blocks force pushes and branch deletion.
+No approving review is required.
