@@ -1,3 +1,5 @@
+const observePlaceholders = new Set(["YOUR_APP_KEY", "YOUR_APP_SECRET"]);
+
 export interface ApiEnvironment {
   port: number;
   observe?: { appKey: string; appSecret: string; serviceId: string };
@@ -20,8 +22,8 @@ export function readEnvironment(environment: NodeJS.ProcessEnv): ApiEnvironment 
     !appSecret ||
     appKey !== appKey.trim() ||
     appSecret !== appSecret.trim() ||
-    appKey === "YOUR_APP_KEY" ||
-    appSecret === "YOUR_APP_SECRET"
+    observePlaceholders.has(appKey) ||
+    observePlaceholders.has(appSecret)
   ) {
     throw new Error(
       "Set both OBSERVE_APP_KEY and OBSERVE_APP_SECRET to non-placeholder values without surrounding whitespace.",

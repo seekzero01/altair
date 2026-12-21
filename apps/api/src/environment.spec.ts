@@ -17,6 +17,17 @@ describe("API environment", () => {
     expect(() => readEnvironment({ OBSERVE_APP_SECRET: "test-secret" })).toThrow("Set both");
   });
 
+  it.each([
+    ["YOUR_APP_KEY", "secret"],
+    ["YOUR_APP_SECRET", "secret"],
+    ["key", "YOUR_APP_KEY"],
+    ["key", "YOUR_APP_SECRET"],
+  ])("should reject Observe placeholders in either field (case %#)", (appKey, appSecret) => {
+    expect(() =>
+      readEnvironment({ OBSERVE_APP_KEY: appKey, OBSERVE_APP_SECRET: appSecret }),
+    ).toThrow("non-placeholder values");
+  });
+
   it("should reject padded credentials without printing them", () => {
     const environment = { OBSERVE_APP_KEY: "key", OBSERVE_APP_SECRET: " secret " };
     const read = () => readEnvironment(environment);
